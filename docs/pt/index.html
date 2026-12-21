@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>modeltex-bondgraph — Bond Graphs para Sistemas Físicos Multidomínio em LaTeX e TikZ</title>
+  <meta name="description" content="Bond Graphs (Paynter; Karnopp, Margolis &amp; Rosenberg; Borutzky) em LaTeX e TikZ sobre modeltex-base (OMG DD 1.1): Fontes, elementos R/C/I, junções 0/1, transdutores TF/GY, meias-setas de potência e traços causais.">
+  <meta name="author" content="Geraldo Xexéo">
+  <link rel="alternate" hreflang="en" href="https://xexeo.github.io/ModelTeX-bondgraph/">
+  <link rel="alternate" hreflang="pt-BR" href="https://xexeo.github.io/ModelTeX-bondgraph/pt/">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="nav-brand" href="./">
+        <img src="../favicon.svg" alt="Ícone modeltex-bondgraph">
+        <span>ModelTeX<span class="suffix">-bondgraph</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#overview">Visão Geral</a>
+        <a href="#quickref">Referência Rápida</a>
+        <a href="#references">Referências</a>
+        <a class="nav-hub" href="https://xexeo.github.io/ModelTeX/pt/">ModelTeX</a>
+        <span class="lang-switch" aria-label="Idioma">
+          <a href="../"><span class="flag flag-us"></span>EN</a>
+          <a href="./" aria-current="page"><span class="flag flag-br"></span>PT-BR</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-logo-wrap"><img class="hero-logo" src="../logo.svg" alt="Logo modeltex-bondgraph"></div>
+        <div class="badges">
+          <span class="badge wip">Em desenvolvimento · v0.1.0-dev</span>
+          <span class="badge">Mecatrônica · Ligações de Potência · Traços Causais</span>
+          <span class="badge">OMG DD 1.1</span>
+          <span class="badge">LPPL 1.3c</span>
+        </div>
+        <h1>Bond Graphs para Sistemas Multidomínio em LaTeX e TikZ</h1>
+        <p class="lead">Modele trocas de energia entre domínios mecânico, elétrico, hidráulico e térmico com <strong>Bond Graphs</strong> (Paynter; Karnopp, Margolis &amp; Rosenberg) — Fontes, elementos <code>R/C/I</code>, junções <code>0/1</code>, transdutores <code>TF/GY</code>, meias-setas de potência e traços causais sobre <code>modeltex-base</code> (OMG DD 1.1).</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/xexeo/ModelTeX-bondgraph">GitHub</a>
+          <a class="btn btn-secondary" href="#overview">Manual (em breve)</a>
+          <a class="btn btn-secondary" href="#quickref">Referência rápida</a>
+          <a class="btn btn-secondary" href="https://xexeo.github.io/ModelTeX/pt/">ModelTeX</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="overview">
+      <div class="wrap">
+        <h2 class="sec-title">Arquitetura Planejada (Em Desenvolvimento)</h2>
+        <p class="sec-sub">Este pacote está em implementação a partir de fonte literária única (<code>modeltex-bondgraph.dtx</code>), com verificação em pdfLaTeX e LuaLaTeX e modo estritamente preto e branco <code>[monochrome]</code>.</p>
+        <div class="cards-3">
+          <article class="card">
+            <span class="pill-tag">Elementos Multiporta</span>
+            <h3>Fontes, Elementos e Junções</h3>
+            <p>Fontes de esforço/fluxo (<code>S_e</code>, <code>S_f</code>), elementos passivos (<code>R</code>, <code>C</code>, <code>I</code>), junções <code>0</code> e <code>1</code> e transdutores <code>TF</code>/<code>GY</code>.</p>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Potência e Causalidade</span>
+            <h3>Meias-Setas e Traços Causais</h3>
+            <p>Ligações de potência com meia-seta, traços causais perpendiculares (<code>start</code>/<code>end</code>), rótulos bilaterais de esforço/fluxo e ligações ativas de sinal.</p>
+          </article>
+          <article class="card">
+            <span class="pill-tag">OMG DD 1.1 e Monocromático</span>
+            <h3>Validação e Impressão P&amp;B</h3>
+            <p>Validação em fase 1, vínculo de domínio (<code>model=</code>), <code>\ModelTeXSetStyle</code> e saída estritamente P&amp;B <code>[monochrome]</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickref">
+      <div class="wrap">
+        <h2 class="sec-title">Referência Rápida (API Preliminar)</h2>
+        <p class="sec-sub">Sintaxe em desenvolvimento sobre <code>modeltex-base</code> (OMG DD 1.1):</p>
+        <pre><code>\begin{bondgraph}
+  \BGSource[at={(0,0)},kind=effort]{se}{$S_e: F(t)$}
+  \BGJunction[at={(2.6,0)},kind=1]{j1}
+  \BGElement[at={(2.6,1.8)},kind=I]{m}{$I: m$}
+  \BGElement[at={(5.2,0)},kind=R]{b}{$R: b$}
+  \BGBond[causal=end,effort=$e_1$,flow=$f_1$]{se}{j1}
+  \BGBond[causal=start,effort=$e_2$,flow=$f_2$]{j1}{m}
+  \BGBond[causal=end,effort=$e_3$,flow=$f_3$]{j1}{b}
+\end{bondgraph}</code></pre>
+      </div>
+    </section>
+
+    <section class="alt" id="references">
+      <div class="wrap">
+        <h2 class="sec-title">Referências, Padrões e Ferramentas</h2>
+        <p class="sec-sub">Livros clássicos de Bond Graphs, revisão IEEE e ferramentas de simulação.</p>
+        <ul>
+          <li><a href="https://doi.org/10.1002/9781118152812" target="_blank" rel="noopener">Karnopp, D. C., Margolis, D. L., &amp; Rosenberg, R. C. (2012). <em>System Dynamics: Modeling, Simulation, and Control of Mechatronic Systems</em> (5th ed.). Wiley (DOI: 10.1002/9781118152812)</a></li>
+          <li><a href="https://doi.org/10.1007/978-1-84882-882-7" target="_blank" rel="noopener">Borutzky, W. (2010). <em>Bond Graph Methodology: Development and Analysis of Multidisciplinary Dynamic System Models</em>. Springer London (DOI: 10.1007/978-1-84882-882-7)</a></li>
+          <li><a href="https://doi.org/10.1109/MCS.2007.338279" target="_blank" rel="noopener">Gawthrop, P. J., &amp; Bevan, G. P. (2007). Bond-graph modeling. <em>IEEE Control Systems Magazine</em>, 27(2), 24–45 (DOI: 10.1109/MCS.2007.338279)</a></li>
+          <li><a href="https://www.20sim.com/" target="_blank" rel="noopener">20-sim — Ambiente de Modelagem e Simulação em Bond Graphs</a></li>
+          <li><a href="https://www.omg.org/spec/DD/1.1/" target="_blank" rel="noopener">Especificação OMG Diagram Definition (DD) 1.1</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://xexeo.github.io/assets/header.js" defer></script>
+  <script src="https://xexeo.github.io/ModelTeX/assets/modeltex-chrome.js" defer></script>
+  <script src="https://xexeo.github.io/assets/footer.js" defer></script>
+</body>
+</html>
