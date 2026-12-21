@@ -20,8 +20,10 @@
       </a>
       <nav class="nav-links">
         <a href="#overview">Overview</a>
+        <a href="#examples">Examples</a>
         <a href="#quickref">Quick Reference</a>
         <a href="#references">References</a>
+        <a href="manual.pdf">Manual PDF</a>
         <a class="nav-hub" href="https://xexeo.github.io/ModelTeX/">ModelTeX</a>
         <span class="lang-switch" aria-label="Language">
           <a href="./" aria-current="page"><span class="flag flag-us"></span>EN</a>
@@ -36,16 +38,16 @@
       <div class="wrap">
         <div class="hero-logo-wrap"><img class="hero-logo" src="logo.svg" alt="modeltex-bondgraph logo"></div>
         <div class="badges">
-          <span class="badge wip">In development · v0.1.0-dev</span>
+          <span class="badge stable">v0.1.0 · OMG DD 1.1</span>
           <span class="badge">Mechatronics · Half-Arrow Power Bonds · Causal Strokes</span>
-          <span class="badge">OMG DD 1.1</span>
+          <span class="badge">pdfLaTeX &amp; LuaLaTeX</span>
           <span class="badge">LPPL 1.3c</span>
         </div>
         <h1>Bond Graphs for Multi-Domain Systems in LaTeX &amp; TikZ</h1>
-        <p class="lead">Model energy exchange across mechanical, electrical, hydraulic, and thermal domains with <strong>Bond Graphs</strong> (Paynter; Karnopp, Margolis &amp; Rosenberg) — Sources, <code>R/C/I</code> elements, <code>0/1</code> junctions, <code>TF/GY</code> transducers, half-arrow power bonds, and perpendicular causal strokes over <code>modeltex-base</code> (OMG DD 1.1).</p>
+        <p class="lead">Model energy exchange across mechanical, electrical, hydraulic, and thermal domains with <strong>Bond Graphs</strong> (Paynter; Karnopp, Margolis &amp; Rosenberg) — Sources, <code>R/C/I</code> elements, <code>0/1</code> junctions, <code>TF/GY/MTF/MGY</code> transducers, half-arrow power bonds, and perpendicular causal strokes over <code>modeltex-base</code> (OMG DD 1.1).</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/xexeo/ModelTeX-bondgraph">GitHub</a>
-          <a class="btn btn-secondary" href="#overview">Manual (coming soon)</a>
+          <a class="btn btn-secondary" href="manual.pdf">Manual (PDF)</a>
           <a class="btn btn-secondary" href="#quickref">Quick Reference</a>
           <a class="btn btn-secondary" href="https://xexeo.github.io/ModelTeX/">ModelTeX</a>
         </div>
@@ -54,45 +56,82 @@
 
     <section class="alt" id="overview">
       <div class="wrap">
-        <h2 class="sec-title">Planned Architecture (In Development)</h2>
-        <p class="sec-sub">This package is currently being implemented from a single literate <code>modeltex-bondgraph.dtx</code> source with dual-engine verification (pdfLaTeX and LuaLaTeX) and strict <code>[monochrome]</code> print output.</p>
+        <h2 class="sec-title">Bond Graph Modeling over OMG DD 1.1</h2>
+        <p class="sec-sub">Generated from a single 4-phase literate source (<code>modeltex-bondgraph.dtx</code>) with a 5-test executable verification suite on both pdfLaTeX and LuaLaTeX.</p>
         <div class="cards-3">
           <article class="card">
             <span class="pill-tag">Multiport Elements</span>
             <h3>Sources, Elements &amp; Junctions</h3>
-            <p>Effort/Flow sources (<code>S_e</code>, <code>S_f</code>), passive elements (<code>R</code>, <code>C</code>, <code>I</code>), common-effort <code>0</code> and common-flow <code>1</code> junctions, and <code>TF</code>/<code>GY</code> transducers.</p>
+            <p>Effort/Flow sources (<code>\BGSource</code>), passive 1-ports (<code>\BGElement</code> for <code>R</code>, <code>C</code>, <code>I</code>), common-effort <code>0</code> and common-flow <code>1</code> junctions (<code>\BGJunction</code>), and <code>TF</code>/<code>GY</code>/<code>MTF</code>/<code>MGY</code> transducers (<code>\BGTransducer</code>) with <code>modulus=</code>.</p>
           </article>
           <article class="card">
             <span class="pill-tag">Power &amp; Causality</span>
             <h3>Half-Arrows &amp; Causal Strokes</h3>
-            <p>Single-sided harpoon power bonds with perpendicular causal strokes (<code>start</code>/<code>end</code>), dual-side effort/flow labels, and full-arrow active signal bonds.</p>
+            <p>Single-sided harpoon power bonds (<code>\BGBond</code>) with angle-aware perpendicular causal strokes (<code>start</code>/<code>end</code>), dual-side effort/flow labels, bond indices, and full-arrow active signal bonds (<code>\BGSignal</code>).</p>
           </article>
           <article class="card">
             <span class="pill-tag">OMG DD 1.1 &amp; Monochrome</span>
             <h3>Validation &amp; Print B&amp;W</h3>
-            <p>Phase-1 validation, domain binding (<code>model=</code>), scoped <code>\ModelTeXSetStyle</code>, and strict pure black-and-white <code>[monochrome]</code> output.</p>
+            <p>Phase-1 endpoint and ID validation, domain binding (<code>model=</code>), DC <code>bounds=</code> and <code>waypoints=</code>, scoped <code>\ModelTeXSetStyle</code>, and strict pure black-and-white <code>[monochrome]</code> output.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="quickref">
+    <section id="examples">
       <div class="wrap">
-        <h2 class="sec-title">Quick Reference (Draft API)</h2>
-        <p class="sec-sub">Target syntax under implementation on <code>modeltex-base</code> (OMG DD 1.1):</p>
-        <pre><code>\begin{bondgraph}
-  \BGSource[at={(0,0)},kind=effort]{se}{$S_e: F(t)$}
-  \BGJunction[at={(2.6,0)},kind=1]{j1}
-  \BGElement[at={(2.6,1.8)},kind=I]{m}{$I: m$}
-  \BGElement[at={(5.2,0)},kind=R]{b}{$R: b$}
-  \BGBond[causal=end,effort=$e_1$,flow=$f_1$]{se}{j1}
-  \BGBond[causal=start,effort=$e_2$,flow=$f_2$]{j1}{m}
-  \BGBond[causal=end,effort=$e_3$,flow=$f_3$]{j1}{b}
-\end{bondgraph}</code></pre>
+        <h2 class="sec-title">Rendered Bond Graph Examples</h2>
+        <p class="sec-sub">Compiled directly from the standalone sources in <code>examples/</code> with pdfLaTeX and rasterized at 180 DPI.</p>
+        <div class="cards-2">
+          <article class="card">
+            <span class="pill-tag">Mechanical · 0/1 Junctions · Diagonal Bonds</span>
+            <h3>Driven Mass–Spring–Damper Oscillator</h3>
+            <div class="fig"><img src="ex-oscillator.png" alt="Driven Mass-Spring-Damper Bond Graph with effort source Se: F(t), 1-junction, I: m, 0-junction, C: 1/k, R: b, numbered bonds 1 to 5, effort/flow labels, and perpendicular causal strokes"></div>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Mechatronic · GY &amp; TF · Sensor Feedback</span>
+            <h3>Electromechanical DC Motor &amp; Gearbox</h3>
+            <div class="fig"><img src="ex-dcmotor.png" alt="Electromechanical DC Motor and Gearbox Bond Graph with effort source Va, electrical 1-junction, gyrator GY with modulus Kt, mechanical 1-junction, gearbox TF with modulus n, load R, and tachometer signal bond"></div>
+          </article>
+          <article class="card wide">
+            <span class="pill-tag">Monochrome · Archival Print</span>
+            <h3>Pure Black-and-White Hydraulic–Mechanical Actuator (<code>\begin{bondgraph}[monochrome]</code>)</h3>
+            <div class="fig"><img src="ex-monochrome.png" alt="Pure black-and-white monochrome Bond Graph of a Hydraulic-Mechanical Actuator with flow source Sf, 0-junction, C: Ch, TF, modulated MTF with active signal bond, 1-junction, I: mp, R: bp, and causal strokes"></div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="alt" id="references">
+    <section class="alt" id="quickref">
+      <div class="wrap">
+        <h2 class="sec-title">Quick Reference &amp; Build</h2>
+        <p class="sec-sub">Requires <code>modeltex-base</code> v0.6.5+. Wrap declarations in <code>\begin{bondgraph}[options]</code> (kind <code>bondgraph/bg</code>):</p>
+        <pre><code>\begin{bondgraph}[title={Driven Mass--Spring--Damper Oscillator}]
+  \BGSource[at={(0,0)},kind=effort]{se}{$S_e: F(t)$}
+  \BGJunction[at={(2.7,0)},kind=1]{j1}
+  \BGElement[at={(2.7,2.0)},kind=I]{im}{$I: m$}
+  \BGJunction[at={(5.4,0)},kind=0]{j0}
+  \BGElement[at={(7.8,1.5)},kind=C]{ck}{$C: 1/k$}
+  \BGElement[at={(7.8,-1.5)},kind=R]{rb}{$R: b$}
+
+  \BGBond[causal=end,num=1,effort=$F(t)$,flow=$v_1$]{se}{j1}
+  \BGBond[causal=start,num=2,effort=$e_2$,flow=$v_1$]{j1}{im}
+  \BGBond[causal=end,num=3,effort=$e_3$,flow=$v_1$]{j1}{j0}
+  \BGBond[causal=end,num=4,effort=$e_3$,flow=$f_4$]{j0}{ck}
+  \BGBond[causal=start,num=5,effort=$e_3$,flow=$f_5$]{j0}{rb}
+\end{bondgraph}
+
+% 2-Port Transducers (TF, GY, MTF, MGY) and Active Signal Bonds:
+\BGTransducer[at={(4.4,0)},kind=MTF,modulus={$m(x)$},modulus pos=above]{mtf}
+\BGSignal[kind=effort,bend left=30]{ctrl}{mtf}{$x$}</code></pre>
+        <pre><code>latex -interaction=nonstopmode -halt-on-error modeltex-bondgraph.ins
+pdflatex -interaction=nonstopmode -halt-on-error modeltex-bondgraph-tests.tex
+lualatex -interaction=nonstopmode -halt-on-error modeltex-bondgraph-tests.tex
+lualatex -interaction=nonstopmode -halt-on-error modeltex-bondgraph.dtx</code></pre>
+      </div>
+    </section>
+
+    <section id="references">
       <div class="wrap">
         <h2 class="sec-title">References, Standards &amp; Tools</h2>
         <p class="sec-sub">Foundational Bond Graph textbooks, IEEE survey, and simulation tools.</p>
